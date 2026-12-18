@@ -1,3 +1,10 @@
+/**
+ * MÓDULO DA PÁGINA "FAZENDO" (doing.module.ts)
+ *
+ * Para que serve:
+ * Declara a `DoingPage` e importa `SharedModule`, `CommonModule`, `FormsModule`,
+ * `IonicModule` e `DoingPageRoutingModule` para carregamento por Lazy Loading.
+ */
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

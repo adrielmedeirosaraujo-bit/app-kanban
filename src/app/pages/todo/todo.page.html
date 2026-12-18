@@ -1,4 +1,12 @@
+<!--
+  TEMPLATE DA PÁGINA "A FAZER" (todo.page.html)
+
+  Para que serve:
+  Renderiza o cabeçalho azul, a contagem dinâmica de tarefas, o botão `+` de criação,
+  o banner informativo, o estado vazio e a lista de cards `<app-task-card>` para 'todo'.
+-->
 <ion-content>
+  <!-- Cabeçalho customizado (estilizado em src/global.scss) -->
   <div class="kanban-header">
     <div class="header-left">
       <div class="header-icon icon-todo">
@@ -6,23 +14,29 @@
       </div>
       <div class="header-text">
         <h2>A fazer</h2>
+        <!-- Pipe `async` assina `tasks$` e cria a variável local `tasks`.
+             Pegadinha: texto fixo "tarefas" exibe "1 tarefas" quando há 1 item. -->
         <p *ngIf="tasks$ | async as tasks">{{ tasks.length }} tarefas</p>
       </div>
     </div>
+    <!-- Botão circular `+` que abre o modal de criação -->
     <ion-button class="add-btn btn-todo" (click)="openCreateModal()">
       <ion-icon name="add" slot="icon-only"></ion-icon>
     </ion-button>
   </div>
 
+  <!-- Banner orientativo da coluna -->
   <div class="kanban-banner banner-todo">
     <ion-icon name="information-circle-outline"></ion-icon>
     <p>Adicione tarefas e organize suas prioridades.</p>
   </div>
 
+  <!-- Estado vazio: exibido quando não há tarefas em 'todo' (ou brevemente antes do loadTasks terminar) -->
   <div class="empty-state" *ngIf="(tasks$ | async)?.length === 0">
     <p>Nenhuma tarefa ainda.</p>
   </div>
 
+  <!-- Lista de cards: `[task]` desce dados; `(moveTask)`, `(editTask)` e `(deleteTask)` sobem eventos -->
   <div class="task-list" *ngIf="tasks$ | async as tasks">
     <app-task-card 
       *ngFor="let task of tasks" 

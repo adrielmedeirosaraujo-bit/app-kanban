@@ -1,31 +1,48 @@
+<!--
+  TEMPLATE DO CARD DE TAREFA (task-card.component.html)
+
+  Para que serve:
+  Renderiza visualmente uma tarefa e adapta o conteúdo exibido conforme o estágio
+  (`task.status`: 'todo', 'doing' ou 'done') usando diretivas `*ngIf`, `[ngClass]` e o pipe `date`.
+-->
+<!-- `[ngClass]` aplica dinamicamente 'card-todo', 'card-doing' ou 'card-done' -->
 <div class="kanban-card" [ngClass]="'card-' + task.status">
+  <!-- Cabeçalho do card: título da tarefa à esquerda e botão de opções (3 pontos) à direita -->
   <div class="card-header">
     <h3 class="card-title">{{ task.title }}</h3>
     <ion-button fill="clear" size="small" class="more-btn" (click)="openMenu()">
       <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
     </ion-button>
   </div>
-  
+
+  <!-- Descrição opcional: só é renderizada no DOM se `task.description` tiver conteúdo -->
   <p class="card-description" *ngIf="task.description">{{ task.description }}</p>
 
+  <!-- Bloco de detalhes exibido apenas nas colunas 'todo' e 'doing' (`status !== 'done'`) -->
   <div class="card-details" *ngIf="task.status !== 'done'">
+    <!-- Data de entrega com cor associada ao status e formatação brasileira dd/MM/yyyy via pipe `date` -->
     <div class="detail-item" [ngClass]="'color-' + task.status" *ngIf="task.dueDate">
       <ion-icon name="calendar-outline"></ion-icon>
       <span *ngIf="task.status === 'todo'">Data de entrega: {{ task.dueDate | date:'dd/MM/yyyy' }}</span>
       <span *ngIf="task.status === 'doing'">Previsão de entrega: {{ task.dueDate | date:'dd/MM/yyyy' }}</span>
     </div>
-    
+
+    <!-- Observações opcionais com ícone de balão de fala -->
     <div class="detail-item" *ngIf="task.observations">
       <ion-icon name="chatbubble-outline"></ion-icon>
       <span>Observações: {{ task.observations }}</span>
     </div>
   </div>
 
+  <!-- Caixa amarela de comentários: só aparece na coluna 'doing' e quando há comentários -->
   <div class="comments-box" *ngIf="task.status === 'doing' && task.comments">
     <h4>Comentários / Observações</h4>
     <p>{{ task.comments }}</p>
   </div>
 
+  <!-- Bloco exclusivo da coluna 'done': ícone de check verde e data.
+       Pegadinha para prova: exibe `task.dueDate` (data prevista), e não a data real de conclusão (`updatedAt`).
+       Se `dueDate` estiver vazia, o pipe `date` retorna vazio e aparece apenas "Concluído em: ". -->
   <div class="card-details done-details" *ngIf="task.status === 'done'">
     <div class="detail-item color-done">
       <ion-icon name="calendar-outline"></ion-icon>
@@ -34,6 +51,8 @@
     <ion-icon name="checkmark-circle" class="done-check-icon color-done"></ion-icon>
   </div>
 
+  <!-- Rodapé de ação: botão para avançar de coluna ('Mover para Fazendo' / 'Mover para Concluído').
+       Ocultado na aba 'done', pois o fluxo do Kanban é de mão única. -->
   <div class="card-actions" *ngIf="task.status !== 'done'">
     <ion-button fill="clear" size="small" class="move-btn" [ngClass]="'text-' + task.status" (click)="onMove()">
       <ion-icon name="arrow-forward-outline" slot="start"></ion-icon>

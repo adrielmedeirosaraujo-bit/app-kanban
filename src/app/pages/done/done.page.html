@@ -1,3 +1,12 @@
+<!--
+  TEMPLATE DA PÁGINA "FEITO" (done.page.html)
+
+  Para que serve:
+  Renderiza o cabeçalho verde (`.icon-done`), o contador de tarefas concluídas,
+  o banner informativo, o estado vazio e os cards concluídos.
+  Note que NÃO há botão `+` no cabeçalho nem binding `(moveTask)` no `<app-task-card>`,
+  e a interface do checklist ainda não foi ligada aqui no HTML.
+-->
 <ion-content>
   <div class="kanban-header">
     <div class="header-left">
@@ -16,10 +25,12 @@
     <p>Veja todas as tarefas que foram concluídas.</p>
   </div>
 
+  <!-- Estado vazio exibido quando nenhuma tarefa está em 'done' -->
   <div class="empty-state" *ngIf="(tasks$ | async)?.length === 0">
     <p>Nenhuma tarefa concluída ainda.</p>
   </div>
 
+  <!-- Lista de tarefas concluídas: só permite editar ou excluir -->
   <div class="task-list" *ngIf="tasks$ | async as tasks">
     <app-task-card 
       *ngFor="let task of tasks" 

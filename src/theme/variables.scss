@@ -1,4 +1,15 @@
+/*
+ * VARIÁVEIS DE TEMA DO IONIC (variables.scss)
+ *
+ * Para que serve:
+ * Define CSS Custom Properties (variáveis CSS) globais em `:root` para padronizar
+ * a identidade visual do app e representar cada coluna do Kanban por cor:
+ * - A fazer (`--ion-color-todo`): Azul (#0054e9)
+ * - Fazendo (`--ion-color-doing`): Amarelo (#ffb300)
+ * - Feito   (`--ion-color-done`): Verde (#2dd36f)
+ */
 :root {
+  /* Cores customizadas para os três estágios do Kanban */
   --ion-color-todo: #0054e9;
   --ion-color-todo-rgb: 0, 84, 233;
   --ion-color-doing: #ffb300;
@@ -6,6 +17,7 @@
   --ion-color-done: #2dd36f;
   --ion-color-done-rgb: 45, 211, 111;
 
+  /* Cor primária padrão do Ionic (usada em botões e destaques gerais) */
   --ion-color-primary: #0054e9;
   --ion-color-primary-rgb: 0, 84, 233;
   --ion-color-primary-contrast: #ffffff;

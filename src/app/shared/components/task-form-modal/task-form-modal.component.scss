@@ -1,3 +1,10 @@
+/*
+ * ESTILOS DO MODAL DE FORMULÁRIO (task-form-modal.component.scss)
+ *
+ * Para que serve:
+ * Estiliza a mensagem de erro de validação exibida abaixo do campo Título,
+ * usando a cor de perigo (`--ion-color-danger`) padrão do tema Ionic.
+ */
 .error {
   color: var(--ion-color-danger);
   font-size: 12px;

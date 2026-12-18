@@ -1,3 +1,10 @@
+/**
+ * MÓDULO DA PÁGINA "A FAZER" (todo.module.ts)
+ *
+ * Para que serve:
+ * Declara a `TodoPage` e importa tudo o que seu template precisa, especialmente
+ * o `SharedModule` (que fornece o `<app-task-card>` e o `TaskFormModalComponent`).
+ */
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,11 +18,11 @@ import { TodoPage } from './todo.page';
 
 @NgModule({
   imports: [
-    SharedModule,
-    CommonModule,
+    SharedModule, // Traz TaskCardComponent e TaskFormModalComponent
+    CommonModule, // Diretivas *ngIf, *ngFor e pipe async
     FormsModule,
-    IonicModule,
-    TodoPageRoutingModule
+    IonicModule, // Componentes <ion-*>
+    TodoPageRoutingModule // Rota local '' -> TodoPage
   ],
   declarations: [TodoPage]
 })

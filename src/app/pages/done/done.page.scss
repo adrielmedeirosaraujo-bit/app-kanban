@@ -1,3 +1,10 @@
+/*
+ * ESTILOS DA PÁGINA "FEITO" (done.page.scss)
+ *
+ * Para que serve:
+ * Define estilos preparados para o card de checklist (`.checklist-card`, `.checklist-header`
+ * e `.checked` com texto riscado), embora a UI do checklist ainda não esteja ligada no `done.page.html`.
+ */
 .checklist-card {
   margin: 0 16px 16px 16px;
   border-radius: 8px;
@@ -11,6 +18,7 @@
     flex-direction: row;
   }
 
+  /* Aplica efeito riscado e cor cinza quando o item do checklist está concluído */
   .checked {
     text-decoration: line-through;
     color: var(--ion-color-medium);

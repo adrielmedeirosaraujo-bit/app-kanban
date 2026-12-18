@@ -1,3 +1,14 @@
+/*
+ * FOLHA DE ESTILOS GLOBAL (global.scss)
+ *
+ * Para que serve:
+ * 1) Importa os estilos fundamentais e utilitários do Ionic Framework.
+ * 2) Desativa intencionalmente o modo escuro (ao não importar `dark.system.css`).
+ * 3) Define classes de layout compartilhadas pelas três páginas do Kanban:
+ *    `.empty-state`, `.kanban-header`, `.kanban-banner` e `.kanban-tab-bar`.
+ */
+
+/* Imports obrigatórios e utilitários CSS do Ionic */
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
@@ -9,12 +20,14 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+/* Modo escuro desativado propositalmente: basta não importar `@ionic/angular/css/dark.system.css` */
 /* No Dark Mode for this app, explicitly disabled by removing dark.system.css */
 
 body {
   --ion-background-color: #f7f9fc;
 }
 
+/* Centraliza a mensagem exibida quando uma coluna não possui tarefas */
 .empty-state {
   display: flex;
   justify-content: center;
@@ -26,6 +39,7 @@ body {
   font-size: 14px;
 }
 
+/* Layout compartilhado do cabeçalho de cada coluna (ícone colorido, título, contador e botão +) */
 /* Custom Header Layout */
 .kanban-header {
   padding: 16px;
@@ -68,6 +82,7 @@ body {
     }
   }
 
+  /* Botão circular `+` para adicionar tarefa nas abas A fazer e Fazendo */
   .add-btn {
     --border-radius: 50%;
     width: 40px;
@@ -81,6 +96,7 @@ body {
   }
 }
 
+/* Faixa informativa abaixo do cabeçalho com cor temática por coluna */
 .kanban-banner {
   margin: 0 16px 16px 16px;
   padding: 12px 16px;
@@ -120,6 +136,7 @@ body {
   }
 }
 
+/* Estilização da barra de abas inferior (`tabs.page.html`), destacando cada aba com sua cor */
 /* Tabs styling */
 .kanban-tab-bar {
   --border: none;
@@ -143,6 +160,7 @@ body {
 }
 
 
+/* Fundo suave das telas e acabamento arredondado branco do cabeçalho */
 ion-content {
   --background: #f4f6f8;
 }

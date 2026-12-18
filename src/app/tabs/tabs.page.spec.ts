@@ -1,3 +1,9 @@
+/**
+ * TESTE UNITÁRIO DA PÁGINA DE ABAS (tabs.page.spec.ts)
+ *
+ * Para que serve:
+ * Teste padrão gerado pelo Ionic/Angular (`should create`) para o `TabsPage`.
+ */
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -10,6 +16,7 @@ describe('TabsPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [TabsPage],
+      // Permite ignorar Web Components do Ionic (`<ion-tabs>`, `<ion-tab-bar>`, etc.) no teste isolado.
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });

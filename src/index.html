@@ -1,3 +1,10 @@
+<!--
+  DOCUMENTO HTML PRINCIPAL (index.html)
+
+  Para que serve:
+  É a página HTML única da SPA (Single Page Application). O Angular injeta todo o
+  aplicativo compilado dentro da tag `<app-root></app-root>` no `<body>`.
+-->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,13 +12,19 @@
   <meta charset="utf-8" />
   <title>Ionic App</title>
 
+  <!-- Define a raiz das rotas relativas do Angular Router -->
   <base href="/" />
 
+  <!-- Metadados de responsividade móvel e comportamento de WebView (Capacitor/iOS/Android) -->
   <meta name="color-scheme" content="light dark" />
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />
 
+  <!-- Bloco de depuração para celular/WebView:
+       Captura erros JavaScript globais (`window.onerror`) e Promises rejeitadas sem catch
+       (`unhandledrejection`) e os exibe via `alert()`. Útil durante testes no aparelho,
+       mas deve ser removido antes da publicação final em produção. -->
   <script>
     window.onerror = function(msg, url, line, col, error) {
       alert("Error: " + msg + "\nline: " + line);
@@ -21,14 +34,17 @@
     });
   </script>
 
+  <!-- Ícone exibido na aba do navegador -->
   <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
 
+  <!-- Metatags para execução como Web App / tela inicial no iOS -->
   <!-- add to homescreen for ios -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 </head>
 
 <body>
+  <!-- Ponto de montagem do AppComponent definido em `app.component.ts` -->
   <app-root></app-root>
 </body>
 

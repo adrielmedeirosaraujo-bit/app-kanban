@@ -1,13 +1,24 @@
+<!--
+  TEMPLATE DA BARRA DE ABAS (tabs.page.html)
+
+  Para que serve:
+  Constrói a navegação inferior por abas do aplicativo usando `<ion-tabs>` e `<ion-tab-bar slot="bottom">`.
+  Cada `<ion-tab-button tab="...">` corresponde exatamente ao `path` de uma rota filha
+  definida em `tabs-routing.module.ts` ('todo', 'doing' e 'done').
+-->
 <ion-tabs>
   <ion-tab-bar slot="bottom" class="kanban-tab-bar">
+    <!-- Aba 1: A fazer (cor azul definida via `[tab="todo"]` em global.scss) -->
     <ion-tab-button tab="todo">
       <ion-icon name="clipboard-outline"></ion-icon>
       <ion-label>A fazer</ion-label>
     </ion-tab-button>
+    <!-- Aba 2: Fazendo (cor amarela definida via `[tab="doing"]` em global.scss) -->
     <ion-tab-button tab="doing">
       <ion-icon name="sync-outline"></ion-icon>
       <ion-label>Fazendo</ion-label>
     </ion-tab-button>
+    <!-- Aba 3: Feito (cor verde definida via `[tab="done"]` em global.scss) -->
     <ion-tab-button tab="done">
       <ion-icon name="checkmark-circle-outline"></ion-icon>
       <ion-label>Feito</ion-label>

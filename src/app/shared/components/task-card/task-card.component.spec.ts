@@ -1,3 +1,13 @@
+/**
+ * TESTE UNITÁRIO DO CARD (task-card.component.spec.ts)
+ *
+ * Para que serve:
+ * Teste básico gerado pelo CLI (`should create`) para o `TaskCardComponent`.
+ *
+ * Ponto de atenção (pegadinha):
+ * Como o template lê `task.status` e `task.title`, rodar `fixture.detectChanges()` sem
+ * passar um `@Input() task` de exemplo faz o teste falhar por `task` ser `undefined`.
+ */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular/lazy';
 

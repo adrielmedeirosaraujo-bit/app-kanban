@@ -1,3 +1,9 @@
+/**
+ * TESTE UNITÁRIO DA PÁGINA "FAZENDO" (doing.page.spec.ts)
+ *
+ * Para que serve:
+ * Teste padrão (`should create`) gerado pelo CLI para a `DoingPage`.
+ */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DoingPage } from './doing.page';
 
